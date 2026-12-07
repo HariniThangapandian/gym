@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FitCross Dashboard</title>
+
+<link rel="stylesheet" href="assets/style/style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body>
+
+<div class="gxfit-wrapper">
+
+<!-- SIDEBAR -->
+<aside class="gxfit-sidebar">
+
+<h2 class="gxfit-logo">FITCROSS</h2>
+
+<nav>
+<a href="#"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+<a href="#"><i class="fa-solid fa-dumbbell"></i> Workouts</a>
+<a href="#"><i class="fa-solid fa-apple-whole"></i> Nutrition</a>
+<a href="#"><i class="fa-solid fa-fire"></i> Calories</a>
+<a href="#"><i class="fa-solid fa-user"></i> Profile</a>
+</nav>
+
+<button class="gxfit-logout" onclick="gxfitLogout()">
+<i class="fa-solid fa-right-from-bracket"></i> Logout
+</button>
+
+</aside>
+
+
+
+<!-- MAIN -->
+<main class="gxfit-main">
+
+<div class="gxfit-top">
+<i class="fa-solid fa-bars gxfit-menu"></i>
+<h1>Welcome Back 💪</h1>
+</div>
+
+
+<!-- ===== SECTION 1 : STATS ===== -->
+
+<div class="gxfit-stats">
+
+<div class="gxfit-card">
+<i class="fa-solid fa-weight-scale"></i>
+<p>Weight</p>
+<h3>72kg</h3>
+</div>
+
+<div class="gxfit-card">
+<i class="fa-solid fa-fire"></i>
+<p>Calories</p>
+<h3>520</h3>
+</div>
+
+<div class="gxfit-card">
+<i class="fa-solid fa-heart-pulse"></i>
+<p>Heart Rate</p>
+<h3>76 bpm</h3>
+</div>
+
+<div class="gxfit-card">
+<i class="fa-solid fa-bolt"></i>
+<p>Energy</p>
+<h3>High</h3>
+</div>
+
+</div>
+
+
+
+<!-- ===== SECTION 2 : CHART ===== -->
+
+<section class="gxfit-chartbox">
+<h2>Workout Progress</h2>
+<canvas id="gxfitChart"></canvas>
+</section>
+
+
+
+<!-- ===== SECTION 3 : WORKOUT ===== -->
+
+<section class="gxfit-workout">
+
+<h2>Today's Workout</h2>
+
+<div class="gxfit-work-grid">
+
+<div class="gxfit-work-card">
+<i class="fa-solid fa-dumbbell"></i>
+<h4>Strength Training</h4>
+<p>45 Minutes</p>
+</div>
+
+<div class="gxfit-work-card">
+<i class="fa-solid fa-person-running"></i>
+<h4>Cardio</h4>
+<p>30 Minutes</p>
+</div>
+
+<div class="gxfit-work-card">
+<i class="fa-solid fa-child-reaching"></i>
+<h4>Stretching</h4>
+<p>15 Minutes</p>
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ===== SECTION 4 : NUTRITION ===== -->
+
+<section class="gxfit-nutrition">
+
+<h2>Nutrition Tracker</h2>
+
+<div class="gxfit-bar">
+<div style="width:70%" class="gxfit-fill"></div>
+</div>
+<p>Protein Goal</p>
+
+<div class="gxfit-bar">
+<div style="width:55%" class="gxfit-fill"></div>
+</div>
+<p>Carbs Goal</p>
+
+<div class="gxfit-bar">
+<div style="width:40%" class="gxfit-fill"></div>
+</div>
+<p>Fats Goal</p>
+
+</section>
+
+
+
+<!-- ===== SECTION 5 : TRAINER ===== -->
+
+<section class="gxfit-trainer">
+
+<img src="https://randomuser.me/api/portraits/women/44.jpg">
+
+<div>
+<h3>Your Trainer</h3>
+<p>Emma Watson — Elite Coach</p>
+</div>
+
+</section>
+
+
+
+<!-- ===== SECTION 6 : ACTIVITY ===== -->
+
+<section class="gxfit-activity">
+
+<h2>Recent Activity</h2>
+
+<div class="gxfit-activity-item">
+Morning Run <span>300 kcal</span>
+</div>
+
+<div class="gxfit-activity-item">
+Upper Body <span>450 kcal</span>
+</div>
+
+<div class="gxfit-activity-item">
+Evening Walk <span>150 kcal</span>
+</div>
+
+</section>
+
+
+</main>
+</div>
+<script>/* GXFIT MENU */
+
+const gxfitMenu =
+document.querySelector(".gxfit-menu");
+
+const gxfitSidebar =
+document.querySelector(".gxfit-sidebar");
+
+if(gxfitMenu){
+gxfitMenu.addEventListener("click",()=>{
+gxfitSidebar.classList.toggle("show");
+});
+}
+
+/* LOGOUT */
+
+function gxfitLogout(){
+window.location.href="index.html";
+}
+
+/* CHART */
+
+const gxfitChart =
+document.getElementById('gxfitChart');
+
+if(gxfitChart){
+
+new Chart(gxfitChart,{
+
+type:'line',
+
+data:{
+labels:['Mon','Tue','Wed','Thu','Fri','Sat'],
+datasets:[{
+label:'Calories Burned',
+data:[200,450,300,500,420,600],
+borderColor:'#ff0033',
+backgroundColor:'rgba(255,0,60,.2)',
+fill:true,
+tension:.4
+}]
+}
+
+});
+
+}
+</script>
+<script src="assets/js/script.js"></script>
+
+</body>
+</html>

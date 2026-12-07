@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Header with Mobile Menu</title>
+  <link rel="stylesheet" href="assets/style/style.css">
+  <link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+ <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+<body>
+<header class="main-header">
+  <div class="container">
+
+    <!-- HAMBURGER -->
+    <div class="hamburger" id="hamburger">
+      ☰
+    </div>
+    <div class="logo">
+  <a href="index.html">
+   <center> <h2>GYM</h2></center>
+  </a>
+</div>
+
+
+    <!-- NAV -->
+    <nav class="navbar" id="navbar">
+      <ul class="nav-menu">
+
+        <li class="dropdown">
+  <a href="index.html">Home ▾</a>
+  <ul class="dropdown-menu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="home two.html">Home Two</a></li>
+  </ul>
+</li>
+
+<li class="dropdown">
+  <a href="about.html">About </a>
+  <ul class="dropdown-menu">
+    
+  </ul>
+</li>
+
+<li class="dropdown">
+  <a href="service.html">Services ▾</a>
+  <ul class="dropdown-menu">
+    <li><a href="service.html">All Services</a></li>
+    <li><a href="service-detail.html">Service Details</a></li>
+  </ul>
+</li>
+
+<li class="dropdown">
+  <a href="blog.html">Blog</a>
+  
+</li>
+
+<li><a href="contact.html">Contact</a></li>
+
+<li class="dropdown">
+  <a href="#">Dashboard ▾</a>
+  <ul class="dropdown-menu">
+    <li><a href="admin.html">Admin</a></li>
+    <li><a href="user.html">User</a></li>
+  </ul>
+</li>
+
+<li><a href="login.html" class="login-btn">Login</a></li>
+
+      </ul>
+    </nav>
+
+  </div>
+  
+
+</header>
+
+
+<!-- =============ABOUT banner================= -->
+<section
+  class="page-banner"
+  style="background-image:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url('assets/img/bg\ \(1\).jpeg');">
+    <div class="banner-content">
+<h1 class="main-title">SERVICE<span>DETAIL</span></h1>
+    <p class="breadcrumbs"><a href="index.html">HOME</a> / CONTACT US</p>
+  </div>
+</section>
+<!-- ===============GALLERY========================= -->
+<section class="gym-gallery-section">
+
+  <div class="gym-section-header">
+    <h2>Our Gym Gallery</h2>
+    <p>Inside look at our training environment</p>
+  </div>
+
+  <div class="gym-gallery-grid">
+
+    
+
+    
+
+    <div class="gym-gallery-item">
+      <img src="assets/img/01 (2).jpeg" alt="">
+      <div class="gym-gallery-overlay">
+        <i class="fa-solid fa-image"></i>
+      </div>
+    </div>
+
+    <div class="gym-gallery-item">
+      <img src="assets/img/02 (1).jpeg" alt="">
+      <div class="gym-gallery-overlay">
+        <i class="fa-solid fa-image"></i>
+      </div>
+    </div>
+
+    <div class="gym-gallery-item">
+      <img src="assets/img/03 (1).jpeg" alt="">
+      <div class="gym-gallery-overlay">
+        <i class="fa-solid fa-image"></i>
+      </div>
+    </div>
+
+    
+
+<div class="gym-gallery-item">
+      <img src="assets/img/icon2.jpeg" alt="">
+      <div class="gym-gallery-overlay">
+        <i class="fa-solid fa-image"></i>
+      </div>
+    </div>
+    <div class="gym-gallery-item">
+      <img src="assets/img/img-04.jpeg" alt="">
+      <div class="gym-gallery-overlay">
+        <i class="fa-solid fa-image"></i>
+      </div>
+    </div>
+
+
+  </div>
+
+</section>
+<!-- ==================drag slider=================== -->
+<section class="gx3-compare">
+
+<div class="gx3-img-wrap">
+
+<img src="assets/img/06 (1).jpeg">
+
+<div class="gx3-before">
+<img src="assets/img/06 (1).jpeg">
+</div>
+
+<input type="range" min="0" max="100" value="50" class="gx3-slider">
+
+</div>
+
+</section>
+
+<!-- =======================CLASS================= -->
+ <section class="gym-schedule-section">
+  <div class="gym-section-header">
+    <h2>Class Schedule</h2>
+    <p>Weekly workout programs</p>
+  </div>
+
+  <div class="gym-schedule-table">
+    <div><strong>Day</strong></div><div><strong>Class</strong></div><div><strong>Time</strong></div>
+    <div>Monday</div><div>Crossfit</div><div>6 AM - 7 AM</div>
+    <div>Wednesday</div><div>Yoga</div><div>7 AM - 8 AM</div>
+    <div>Friday</div><div>Strength</div><div>6 PM - 7 PM</div>
+  </div>
+</section>
+<!-- ====================PRICE================ -->
+ <section class="gym-pricing-section">
+
+  <div class="gym-section-header">
+    <h2>Membership Plans</h2>
+    <p>Choose the plan that fits you best</p>
+  </div>
+
+  <div class="gym-pricing-grid">
+
+    <div class="gym-price-card">
+      <h3>Basic</h3>
+      <h2>₹999</h2>
+      <p>Monthly</p>
+      <ul>
+        <li>Gym Access</li>
+        <li>Free Locker</li>
+      </ul>
+      <a href="#" class="gym-price-btn">Join Now</a>
+    </div>
+
+    <div class="gym-price-card active">
+      <h3>Premium</h3>
+      <h2>₹1999</h2>
+      <p>Monthly</p>
+      <ul>
+        <li>All Access</li>
+        <li>Personal Trainer</li>
+      </ul>
+      <a href="#" class="gym-price-btn">Join Now</a>
+    </div>
+
+    <div class="gym-price-card">
+      <h3>Annual</h3>
+      <h2>₹9999</h2>
+      <p>Yearly</p>
+      <ul>
+        <li>Unlimited Access</li>
+        <li>Free Diet Plan</li>
+      </ul>
+      <a href="#" class="gym-price-btn">Join Now</a>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- ================footer==================== -->
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Logo + About -->
+    <div class="footer-box">
+      <h2 class="footer-logo">FIT<span>ZONE</span></h2>
+      <p>Your ultimate fitness partner. Train harder, get stronger, and become the best version of yourself.</p>
+
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Classes</a></li>
+        <li><a href="#">Trainers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Services -->
+    <div class="footer-box">
+      <h3>Our Services</h3>
+      <ul>
+        <li><a href="#">Personal Training</a></li>
+        <li><a href="#">Weight Loss</a></li>
+        <li><a href="#">Cardio Programs</a></li>
+        <li><a href="#">Nutrition Plans</a></li>
+        <li><a href="#">Body Building</a></li>
+      </ul>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="footer-box">
+      <h3>Newsletter</h3>
+      <p>Subscribe to get fitness tips and special offers.</p>
+
+      <form class="newsletter">
+        <input type="email" placeholder="Enter your email">
+        <button>Subscribe</button>
+      </form>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Gymfit. All Rights Reserved.</p>
+  </div>
+</footer>
+
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>
+

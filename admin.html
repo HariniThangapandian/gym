@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gym Admin Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="assets/style/style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="ad-wrapper">
+
+<!-- SIDEBAR -->
+<aside class="ad-sidebar" id="sidebar">
+
+<div>
+<h2 class="gxfit-logo">FITCROSS</h2>
+
+<nav>
+<a href="#"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+<a href="#"><i class="fa-solid fa-users"></i> Members</a>
+<a href="#"><i class="fa-solid fa-dumbbell"></i> Trainers</a>
+<a href="#"><i class="fa-solid fa-calendar-check"></i> Bookings</a>
+<a href="#"><i class="fa-solid fa-credit-card"></i> Payments</a>
+<a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+</nav>
+</div>
+
+<button class="ad-logout" onclick="logout()">
+<i class="fa-solid fa-right-from-bracket"></i> Logout
+</button>
+
+</aside>
+
+
+<!-- MAIN -->
+<main class="ad-main">
+
+<!-- TOPBAR -->
+<div class="ad-topbar">
+<i class="fa-solid fa-bars ad-menu" id="menuBtn"></i>
+<h1>Admin Dashboard</h1>
+
+<div class="ad-admin">
+<i class="fa-solid fa-bell"></i>
+<img src="https://i.pravatar.cc/40" alt="admin">
+</div>
+</div>
+
+
+<!-- SECTION 1 — STATS -->
+<div class="ad-stats">
+
+<div class="ad-card">
+<i class="fa-solid fa-dollar-sign"></i>
+<div>
+<p>Total Revenue</p>
+<h2>$18,420</h2>
+</div>
+</div>
+
+<div class="ad-card">
+<i class="fa-solid fa-user-plus"></i>
+<div>
+<p>New Members</p>
+<h2>245</h2>
+</div>
+</div>
+
+<div class="ad-card">
+<i class="fa-solid fa-dumbbell"></i>
+<div>
+<p>Active Trainers</p>
+<h2>18</h2>
+</div>
+</div>
+
+<div class="ad-card">
+<i class="fa-solid fa-calendar"></i>
+<div>
+<p>Bookings</p>
+<h2>320</h2>
+</div>
+</div>
+
+</div>
+
+
+<!-- SECTION 2 — INSIGHTS -->
+<div class="ad-insights">
+
+<div class="ad-graph-card">
+<h3>Revenue Overview</h3>
+<canvas id="revenueChart"></canvas>
+</div>
+
+<div class="ad-report-card">
+<h3>Monthly Report</h3>
+<ul>
+<li><i class="fa-solid fa-circle-check"></i> 240 New Members Joined</li>
+<li><i class="fa-solid fa-circle-check"></i> Revenue Increased by 18%</li>
+<li><i class="fa-solid fa-circle-check"></i> 32 Premium Upgrades</li>
+<li><i class="fa-solid fa-circle-check"></i> 12 New Trainers Added</li>
+<li><i class="fa-solid fa-circle-check"></i> Equipment Upgraded</li>
+</ul>
+</div>
+
+</div>
+
+
+<!-- SECTION 3 — MEMBERS -->
+<div class="ad-members">
+<h3>Recent Members</h3>
+
+<div class="ad-member">
+<img src="https://i.pravatar.cc/45?img=1">
+<p>Arjun Kumar — Joined Today</p>
+</div>
+
+<div class="ad-member">
+<img src="https://i.pravatar.cc/45?img=2">
+<p>Priya Sharma — 2 Days Ago</p>
+</div>
+
+<div class="ad-member">
+<img src="https://i.pravatar.cc/45?img=3">
+<p>Rahul Das — 1 Week Ago</p>
+</div>
+
+</div>
+
+
+<!-- SECTION 4 — TRAINER PERFORMANCE -->
+<div class="ad-performance">
+<h3>Trainer Performance</h3>
+
+<div class="bar">
+<p>Cardio Coach</p>
+<span><i style="width:85%"></i></span>
+</div>
+
+<div class="bar">
+<p>Strength Coach</p>
+<span><i style="width:75%"></i></span>
+</div>
+
+<div class="bar">
+<p>Yoga Trainer</p>
+<span><i style="width:65%"></i></span>
+</div>
+
+</div>
+
+
+<!-- SECTION 5 — ACTIVITY -->
+<div class="ad-activity">
+<h3>Recent Activity</h3>
+
+<div class="activity-item">
+<i class="fa-solid fa-user-check"></i>
+<p>New member upgraded to Premium</p>
+</div>
+
+<div class="activity-item">
+<i class="fa-solid fa-credit-card"></i>
+<p>Payment received — $120</p>
+</div>
+
+<div class="activity-item">
+<i class="fa-solid fa-calendar-check"></i>
+<p>Yoga class fully booked</p>
+</div>
+
+</div>
+
+</main>
+</div>
+<script>/* SIDEBAR */
+const menuBtn = document.getElementById('menuBtn');
+const sidebar = document.getElementById('sidebar');
+
+menuBtn.addEventListener('click',()=>{
+sidebar.classList.toggle('show');
+});
+
+/* LOGOUT */
+function logout(){
+window.location.href='index.html';
+}
+
+/* CHART */
+const ctx = document.getElementById('revenueChart');
+
+new Chart(ctx,{
+type:'line',
+
+data:{
+labels:['Jan','Feb','Mar','Apr','May','Jun'],
+datasets:[{
+label:'Revenue',
+data:[3200,4100,3800,5200,6100,7200],
+borderColor:'#ff0033',
+backgroundColor:'rgba(255,0,51,.15)',
+fill:true,
+tension:.4,
+pointBackgroundColor:'#ff0033'
+}]
+},
+
+options:{
+plugins:{legend:{display:false}},
+scales:{
+x:{ticks:{color:'#cbd5e1'},grid:{color:'#111'}},
+y:{ticks:{color:'#cbd5e1'},grid:{color:'#111'}}
+}
+}
+});
+</script>
+<script src="assets/js/script.js"></script>
+</body>
+</html>
